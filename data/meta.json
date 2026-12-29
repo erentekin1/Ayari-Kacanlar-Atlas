@@ -1,0 +1,110 @@
+{
+ "updated": "2026-12-29",
+ "pending": [],
+ "guests": {
+  "Engin Özdemir": "sporcu",
+  "Beyza Güzel": "sporcu",
+  "Sertan Girgin": "sporcu",
+  "Serkan Girgin": "sporcu",
+  "Emir Gülümser": "sporcu",
+  "Erkmen Aydoğdu": "sporcu",
+  "Ali Rıza Bilal": "sporcu",
+  "Uğurcan Özer": "sporcu",
+  "Burak Edis Emiroğlu": "sporcu",
+  "Tansu Özyurt": "sporcu",
+  "Kerim Çakmak": "sporcu",
+  "Çağla Özgür": "sporcu",
+  "Ezgi Keskin": "sporcu",
+  "Savaş Lütfi Kara": "sporcu",
+  "Tuğçe Karakaya": "sporcu",
+  "Özgür Sancak": "sporcu",
+  "Övünç Taner": "sporcu",
+  "Özcan Güler": "sporcu",
+  "Sera Sayar Yakimoviç": "sporcu",
+  "Oğuzhan Emre Singer": "sporcu",
+  "İpek Onaran": "sporcu",
+  "Ayhan Esen": "sporcu",
+  "Selim Erünkut": "sporcu",
+  "Gürhan Akdağ": "sporcu",
+  "Aytuğ Çelikbaş": "sporcu",
+  "Alper Dalkılıç": "sporcu",
+  "Erden Eruç": "sporcu",
+  "Aykut Çelikbaş": "sporcu",
+  "Ercan Arslan": "sporcu",
+  "Zorbey Aktuyun": "sporcu",
+  "Tamer Aker": "uzman",
+  "Beren Çetiner": "uzman",
+  "Armağan Karahanoğlu": "uzman",
+  "Ece İbanoğlu": "uzman",
+  "Cem Arıtürk": "uzman",
+  "Muzaffer Çorlu": "uzman",
+  "Cenk Turan": "topluluk",
+  "Berkem Ceylan": "topluluk",
+  "Gökhan Yalçın": "topluluk",
+  "İnan Özdemir": "topluluk",
+  "Onur Şentürk": "topluluk",
+  "Bike Geçkinli": "topluluk",
+  "Etem Derman": "topluluk",
+  "Engin Çetinay": "topluluk",
+  "Fatih Topçu": "topluluk",
+  "Burçak Erbil": "topluluk",
+  "Ilgaz Kuruyazıcı": "topluluk",
+  "Kaan Kural": "topluluk",
+  "Sercan İlkbağ": "topluluk"
+ },
+ "races": {
+  "Self-Transcendence 3100": [
+   4989
+  ],
+  "4 Deserts": [
+   1000,
+   "4 yarış, her biri 250 km"
+  ],
+  "Spartathlon": [
+   246
+  ],
+  "Ironman Kona": [
+   226
+  ],
+  "Badwater 135": [
+   217
+  ],
+  "Ultrabalaton": [
+   211
+  ],
+  "Celtman": [
+   242
+  ],
+  "UTMB": [
+   174
+  ],
+  "Western States 100": [
+   161
+  ],
+  "Barkley Marathons": [
+   160
+  ],
+  "Comrades": [
+   88
+  ],
+  "Londra Maratonu": [
+   42.2
+  ],
+  "Zegama": [
+   42.2
+  ],
+  "Parkrun": [
+   5
+  ],
+  "Paris–Roubaix": [
+   259
+  ],
+  "Tour de France": [
+   3300
+  ],
+  "Backyard Ultra": [
+   0,
+   "Son kişi kalana dek, saatte 6,7 km"
+  ]
+ }
+}

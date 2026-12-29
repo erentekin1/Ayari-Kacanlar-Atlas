@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayarı Kaçanlar bölüm atlası</title>
+<meta name="description" content="Ayarı Kaçanlar podcast'inin bütün bölümleri: kategoriler, konuklar, yarışlar ve önerilen şarkılar. Resmî olmayan dinleyici çalışması.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17332c;--deep:#10261f;--lift:#21453b;--line:#3a6255;--ink:#f6f1dc;--dim:#b9cbbd;--gold:#f0b93a;
+--konuk:#f0b93a;--yaris:#ff7448;--ders:#7fc9ee;--portre:#f5a9c6;--zihin:#bda8ee;--tartisma:#f3ead0;--rekor:#45cfae;--gundem:#8fa79b}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,46px)}h3{font-size:24px}p{margin:0;max-width:66ch}.dim{color:var(--dim)}
+a{color:inherit;text-underline-offset:3px}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(32px,5vw,68px) max(16px,calc((100vw - 1200px)/2))}.deep{background:var(--deep)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.pill{white-space:nowrap;border:1px solid var(--line);background:none;border-radius:22px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pill:hover{background:var(--lift)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+#hero{padding-bottom:24px}#hero h1{font-size:clamp(44px,8vw,84px);color:var(--gold);line-height:.95}
+#hero .top{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}
+#hero .lead{max-width:44ch;margin-top:12px;font-size:19px}
+.keys{display:flex;gap:28px}.keys b{display:block;font-size:44px}.keys span{font-size:15px;color:var(--dim)}
+#prof{display:flex;align-items:flex-end;height:clamp(200px,32vh,300px);margin-top:28px;touch-action:pan-y;cursor:crosshair}
+#prof i{flex:1;background:var(--c);border-right:1px solid var(--bg);opacity:.88;position:relative}
+#prof i::after{content:"";position:absolute;inset:auto 0 0;height:var(--n);background:#10261f;opacity:.55}
+#prof i.on{opacity:1;outline:2px solid #fff;z-index:1}
+#yrs{display:flex;font-size:14px;color:var(--dim);padding-top:6px}#yrs span{border-left:1px solid var(--line);padding-left:4px;overflow:hidden}
+#pick{width:100%;height:44px;margin:0;accent-color:var(--gold);display:block}
+#card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding-block:22px;min-height:120px}
+#card .num{font-size:56px;color:var(--c)}#card h3{font-size:28px}#card .go{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){#card{grid-template-columns:auto minmax(0,1fr);min-height:212px;align-content:start}#card .go{grid-column:1/-1;margin-top:8px}#card .num{font-size:40px}#card h3{font-size:23px}}
+</style>
+<header id="hero" class="band">
+ <div class="top"><div><h1>Ayarı Kaçanlar</h1><p class="lead" id="lead">Bölümler yükleniyor.</p></div>
+ <div class="keys"><div><b class="num" id="kn">0</b><span>bölüm</span></div><div><b class="num" id="kh">0</b><span>saat</span></div><div><b class="num" id="kg">0</b><span>farklı konuk</span></div></div></div>
+ <div id="prof" aria-hidden="true"></div><div id="yrs" aria-hidden="true"></div>
+ <input id="pick" type="range" min="1" max="1" value="1" aria-label="Bölüm seç">
+ <p class="dim" style="font-size:15px">Her sütun bir bölüm, yükseklik süre, renk kategori. Alttaki koyu kısım ana konudan önceki haber ve müzik sohbeti (<span id="km"></span> bölümde işaretli).</p>
+</header>
+<div class="deep"><section id="card" class="band" style="padding-block:22px" aria-live="polite"></section></div>
+
+<style>
+#cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}
+#cats button{text-align:left;border:2px solid transparent;border-radius:10px;padding:14px 16px;background:var(--c);color:#10261f;display:grid;gap:2px;align-content:start}
+#cats button .num{font-size:40px}#cats button b{font-size:18px;line-height:1.2}#cats button span{font-size:14px;line-height:1.35}
+#cats.has button:not([aria-pressed=true]){opacity:.42}#cats button[aria-pressed=true]{border-color:#fff}
+@media(max-width:900px){#cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input,.tools select{background:var(--deep);border:1px solid var(--line);border-radius:8px;min-height:46px;padding:0 14px;font-size:16px}.tools input{flex:1 1 240px}
+#cnt{margin:16px 0 4px}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:grid;grid-template-columns:52px minmax(0,1fr) 190px 330px;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+#list .num{font-size:28px;color:var(--c)}#list b{font-weight:600;font-size:18px;line-height:1.25;display:block}
+#list .m{font-size:15px;color:var(--dim)}#list .k{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:15px}#list .k span{display:inline-flex;gap:6px;align-items:center}
+#list .go{display:flex;gap:8px;justify-content:flex-end}#list .pill{padding:0 13px;font-size:15px}
+@media(max-width:820px){#list li{grid-template-columns:40px minmax(0,1fr)}#list .k,#list .go{grid-column:2}#list .go{margin-top:6px;flex-wrap:wrap;justify-content:flex-start}#prof i{border:0}}
+</style>
+<section class="band" id="bolumler">
+ <h2>Ne dinlemek istersin?</h2>
+ <p class="dim" style="margin-top:8px">Kategoriye dokun, listeyi süz. Bazı bölümler iki kategoride birden sayılır, örneğin konuklu bir yarış bölümü.</p>
+ <div id="cats"></div>
+ <div class="tools"><input id="q" type="search" placeholder="Konuk, yarış ya da konu ara" aria-label="Bölümlerde ara">
+ <select id="yr" aria-label="Yıl"></select><select id="so" aria-label="Sıralama"><option value="new">Yeniden eskiye</option><option value="old">Eskiden yeniye</option><option value="long">En uzun</option><option value="short">En kısa</option></select>
+ <button class="pill" id="rnd">Rastgele seç</button><button class="pill" id="clr">Temizle</button></div>
+ <p id="cnt" class="dim" role="status"></p><ul id="list"></ul><button class="pill" id="more" style="margin-top:16px"></button>
+</section>
+
+<style>
+#ys{display:grid;gap:10px;margin-top:26px}#ys>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
+#ys .num{font-size:24px}#ys .bar{display:flex;gap:2px;height:44px}#ys .bar i{background:var(--c);color:#10261f;font:600 16px/44px Barlow,sans-serif;text-align:center;overflow:hidden}
+#ys .w{display:flex}#lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px}#lg span{display:inline-flex;align-items:center;gap:7px}
+</style>
+<section class="band deep">
+ <h2>Yıl yıl bölümler</h2>
+ <p class="dim" style="margin-top:8px" id="yt"></p>
+ <div id="ys"></div><div id="lg"></div>
+</section>
+
+<style>
+#rc{margin-top:26px;display:grid;gap:4px}#rc button{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 96px;gap:14px;align-items:center;background:none;border:0;border-radius:8px;text-align:left;min-height:48px;padding:4px 8px}
+#rc button:hover{background:var(--lift)}#rc b{font-weight:600;line-height:1.2}#rc .t{display:flex;align-items:center;gap:10px}#rc .t i{height:20px;border-radius:0 10px 10px 0;background:var(--yaris);flex:none}#rc .t span{white-space:nowrap;font-size:15px}
+#rc .e{font-size:15px;color:var(--dim);text-align:right}
+@media(max-width:620px){#rc button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}#rc .t{grid-column:1/-1;grid-row:2}#rc .t i{max-width:52%}}
+</style>
+<section class="band">
+ <h2>Efsane yarışlar</h2>
+ <p class="dim" style="margin-top:8px">Konusu ya da konuğu bir yarışa bağlanan bölümler. Çubuklar yaklaşık mesafe, logaritmik ölçekte. Yarışa dokun, bölümlerini gör.</p>
+ <div id="rc"></div>
+</section>
+
+<style>
+#gs{display:grid;gap:36px;margin-top:26px}#gs h3{color:#10261f}#gs p{color:#3d3208;margin:4px 0 12px}
+#gs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}#gs button{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid #10261f44;min-height:44px;padding:4px 0;color:#10261f;font-weight:600}#gs button:hover{text-decoration:underline}#gs button span{font-weight:400;font-size:15px;white-space:nowrap}
+#konuklar{background:var(--gold);color:#10261f}#konuklar :focus-visible{outline-color:#10261f}
+@media(max-width:820px){#gs ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}}@media(max-width:560px){#gs ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="konuklar">
+ <h2>Mikrofona kimler geldi?</h2>
+ <p style="margin-top:8px">En çok gelen konuk Cenk Turan, dört bölümle. Gruplama açıklamalardaki tanıtıma göre.</p>
+ <div id="gs"></div>
+</section>
+
+<style>
+#muzik{--tempo:#ff7448;--yavas:#7fc9ee;--jazz:#f0b93a;--klasik:#f5a9c6;--oneri:#45cfae}
+#pl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 12px}
+#pl div{background:var(--c);color:#10261f;border-radius:10px;display:flex;flex-direction:column}
+#pl button{background:none;border:2px solid transparent;border-radius:10px;text-align:left;padding:14px 14px 6px;color:inherit;flex:1;display:grid;gap:2px;align-content:start}
+#pl .num{font-size:38px}#pl b{font-size:18px;line-height:1.2}#pl span{font-size:14px;line-height:1.35}#pl a{padding:0 14px;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600}
+#pl.has div:not(.on){opacity:.42}#pl .on{outline:2px solid #fff}
+@media(max-width:1000px){#pl{grid-template-columns:repeat(2,minmax(0,1fr))}#pl div:last-child{grid-column:1/-1}}
+#mz{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;margin-top:20px;align-items:start}@media(max-width:900px){#mz{grid-template-columns:minmax(0,1fr)}}
+#sl{margin-top:14px}#sl section{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;border-top:1px solid var(--line);padding:14px 0}
+#sl .num{font-size:28px;color:var(--gold)}#sl h3{font:600 18px/1.3 Barlow,sans-serif;margin-bottom:4px}
+#sl a{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;text-decoration:none;font-size:16px;line-height:1.3;border-radius:6px}#sl a:hover{background:var(--lift)}#sl small{font-size:15px;color:var(--dim)}
+#ar button{display:grid;grid-template-columns:minmax(0,1fr) 110px 24px;gap:10px;align-items:center;width:100%;min-height:44px;background:none;border:0;text-align:left;padding:0}#ar button:hover{background:var(--lift)}
+#ar i{height:16px;background:var(--gold);border-radius:0 8px 8px 0;display:block}
+.sb{background:none;border:0;padding:0;min-height:32px;text-decoration:underline;text-underline-offset:3px;color:var(--dim)}
+</style>
+<section class="band deep" id="muzik">
+ <h2>Bölümlerin şarkıları</h2>
+ <p class="dim" style="margin-top:8px">Haberlerle ana konu arasında önerilen ve podcast'in Spotify listelerine eklenen şarkılar, önerildikleri bölümle birlikte. Listeye dokun, süz.</p>
+ <div id="pl"></div>
+ <p class="dim" style="font-size:15px">İlk aylardan iki liste daha var: <a href="https://open.spotify.com/playlist/6BEl84srvX8lPB7D8RfToC">AyarSıZ TemPO</a> ve <a href="https://open.spotify.com/playlist/1LhlnQAxsOATcj0L8TIZgJ">Haftanın Uzunu</a>.</p>
+ <div id="mz"><div><div class="tools"><input id="sq" type="search" placeholder="Şarkı, sanatçı ya da bölüm no" aria-label="Şarkılarda ara"><button class="pill" id="sc">Temizle</button></div>
+ <p id="sn" class="dim" role="status" style="margin-top:12px"></p><div id="sl"></div><button class="pill" id="sm" style="margin-top:12px"></button></div>
+ <div><h3>En çok önerilenler</h3><p class="dim" style="font-size:15px;margin:4px 0 8px">Klasik müzik hariç, öneri sayısına göre.</p><div id="ar"></div></div></div>
+</section>
+
+<style>
+#rt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:26px}#rt p{margin:6px 0 10px}#rt ol{list-style:none;margin:0;padding:0;border-left:3px solid var(--gold)}
+#rt li button{background:none;border:0;text-align:left;min-height:44px;padding:4px 0 4px 16px;display:flex;gap:12px;align-items:center;width:100%}#rt li button:hover{background:var(--lift)}#rt li .num{color:var(--gold);font-size:22px;width:38px;flex:none}
+#wt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}#wt h3{margin-bottom:6px;color:var(--gold)}
+@media(max-width:760px){#rt,#wt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+ <h2>Dinleme rotaları</h2><p class="dim" style="margin-top:8px">Birbirini tamamlayan bölümler, önerilen sırayla.</p>
+ <div id="rt"></div>
+</section>
+<section class="band deep">
+ <h2>Söz verilmişti</h2><p class="dim" style="margin-top:8px">Açıklamalarda anılan, başlıklarda henüz devamı görünmeyen konular.</p>
+ <div id="wt">
+ <div><h3>Dopingin ikinci bölümü</h3><p>32. bölüm konuyu tek seferde bitirememiş, ikincisinin yapılacağını söylemişti.</p></div>
+ <div><h3>Koşu ekonomisi</h3><p>VO2Max ve laktat eşiği konuşuldu. 134. bölüm üçüncü kavram için “belki” demişti.</p></div>
+ <div><h3>Dönemler serisinin devamı</h3><p>122. bölüm 90'larla on yıllık dönemler serisini açtı. Sıradaki dönem bekleniyor.</p></div></div>
+</section>
+<footer class="band">
+ <h2 style="font-size:30px">Nasıl sınıflandırıldı?</h2>
+ <p style="margin-top:10px">Ses kaydı dinlenmedi. Kategoriler podcast akışındaki başlık, açıklama ve bölüm işaretlerinden atandı, yeni bölümlerde bunu yapay zekâ yapıyor; bu yüzden bir bölümün içinde geçen her konuyu yansıtmaz. Son güncelleme: <span id="up"></span>. Yayın tarihleri Türkiye saatine göre. Şarkılar podcast'in Spotify listelerinden alındı, bölümlere eklenme tarihiyle bağlandı ve on bölümde altyazıyla karşılaştırıldı; birkaç eksik ya da yanlış eşleşme olabilir. Yarış mesafeleri genel bilgidir ve yıldan yıla değişebilir.</p>
+ <p class="dim" style="margin-top:12px">Resmî olmayan dinleyici çalışması. Podcast: <a href="https://ayarikacanlar.buzzsprout.com/1355662">Buzzsprout</a>, <a href="https://www.youtube.com/playlist?list=PLmeXj1kzDX2VWFYoayBLA4TPlw0bzicsT">YouTube</a>, <a href="https://podcasts.apple.com/de/podcast/ayar%C4%B1-ka%C3%A7anlar/id1533693553">Apple Podcasts</a>.</p>
+</footer>
+
+<script>
+(async()=>{
+// data/episodes.json row: no, title, date, seconds, buzzsprout id, youtube id, main category, second category, guests, races, note, main topic start (s, 0 = unmarked)
+const [D,S,M]=await Promise.all(['episodes','songs','meta'].map(f=>fetch('data/'+f+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()})));
+const N=D.length;
+// data/songs.json row: episode, playlist, title, artists, seconds, Spotify track id (empty = heard in captions, not in the playlist)
+const K={konuk:['Konuklu','Sporcular, uzmanlar, yayıncılar'],yaris:['Efsane yarışlar','Yarışların tarihi, formatı, anıları'],ders:['Ders gibi','Antrenman, fizyoloji, teknoloji'],tartisma:['Spor ve toplum','Etik, ekonomi, kültür tartışmaları'],portre:['Portreler ve hikâyeler','Efsane isimler ve topluluklar'],zihin:['Zihin ve motivasyon','Hedef, süreklilik, zor anlar'],rekor:['Rekorlar ve denemeler','Sınırları zorlayan girişimler'],gundem:['Gündem ve özel','Olimpiyat, yıl sonu, soru cevap']};
+const R=Object.entries(M.races).map(([n,v])=>[n,...v]);
+const G=[['Sporcular ve kâşifler','Yarışanlar, rekor kıranlar, yola çıkanlar','sporcu'],['Uzmanlar','Hekim, psikolog, araştırmacı, müzisyen','uzman'],['Yayın, organizasyon, topluluk','Sporu anlatan, yöneten, üretenler','topluluk']].map(g=>[g[0],g[1],[...new Set(D.flatMap(d=>d[8]))].filter(n=>(M.guests[n]||'topluluk')===g[2])]);
+const T=[['Spartathlon dosyası','Atina\'dan Sparta\'ya, yıllara yayılan hikâye.',[10,11,35,51,95]],['Antrenmanın abecesi','Önce tarih, sonra temel kavramlar.',[143,144,67,134,135,138,141]],['İki saatin altına','Kipchoge\'den Londra 2026\'ya maratonda sınır.',[42,72,93,132]],['Son kişi kalana dek','Backyard Ultra ve Türkiye\'deki isimleri.',[31,60,87,96]]];
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),by={};D.forEach(d=>by[d[0]]=d);
+const A=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],dt=s=>{const[y,m,d]=s.split('-');return +d+' '+A[m-1]+' '+y},du=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+' sa ':'')+m+' dk'};
+const low=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const has=(d,k)=>d[6]===k||d[7]===k,col=k=>`style="--c:var(--${k})"`,yu=(d,t)=>'https://www.youtube.com/watch?v='+d[5]+(t?'&t='+t+'s':'');
+const sc=n=>{const c=S.filter(s=>s[0]===n).length;return c?`<button class="sb" data-s="${n}">${c} şarkı</button>`:''};
+const go=d=>`${d[5]?`<a class="pill" href="${yu(d)}">YouTube</a>`:''}${d[5]&&d[11]?`<a class="pill" href="${yu(d,d[11])}" title="Haberleri atla">Ana konu ${Math.floor(d[11]/60)}:${String(d[11]%60).padStart(2,'0')}</a>`:''}<a class="pill" href="https://ayarikacanlar.buzzsprout.com/1355662/episodes/${d[4]}">Podcast</a>`;
+// Profile
+const O=[...D].reverse(),mx=Math.max(...D.map(d=>d[3]));
+$('prof').innerHTML=O.map(d=>`<i style="--c:var(--${d[6]});height:${d[3]/mx*100}%;--n:${d[11]/d[3]*100}%"></i>`).join('');
+const Y=[...new Set(O.map(d=>d[2].slice(0,4)))];$('yrs').innerHTML=Y.map(y=>`<span style="flex:${O.filter(d=>d[2].startsWith(y)).length}">'${y.slice(2)}</span>`).join('');
+const bars=$('prof').children;
+const show=n=>{const d=by[n];if(!d)return;[...bars].forEach((b,i)=>b.className=i===n-1?'on':'');$('pick').value=n;$('pick').setAttribute('aria-valuetext',n+'. '+d[1]);
+ const c=$('card');c.style.setProperty('--c',`var(--${d[6]})`);c.innerHTML=`<div class="num">${n}</div><div><h3>${E(d[1])}</h3><p class="dim">${E(d[10])}</p><p class="dim" style="font-size:15px">${K[d[6]][0]}, ${dt(d[2])}, ${du(d[3])} ${sc(n)}</p></div><div class="go">${go(d)}</div>`};
+$('pick').max=N;$('pick').oninput=e=>show(+e.target.value);
+const at=e=>{const r=$('prof').getBoundingClientRect();show(Math.min(N,Math.max(1,Math.ceil((e.clientX-r.left)/r.width*N))))};
+$('prof').onpointerdown=at;$('prof').onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)at(e)};
+// List
+let cat='',all=false;
+$('cats').innerHTML=Object.entries(K).map(([k,v])=>`<button data-k="${k}" aria-pressed="false" ${col(k)}><div class="num">${D.filter(d=>has(d,k)).length}</div><b>${v[0]}</b><span>${v[1]}</span></button>`).join('');
+$('yr').innerHTML='<option value="">Tüm yıllar</option>'+[...Y].reverse().map(y=>`<option>${y}</option>`).join('');
+const idx=new Map(D.map(d=>[d,low([d[0],d[1],d[10],d[8].join(' '),d[9].join(' '),K[d[6]][0]].join(' '))]));
+const draw=()=>{const q=low($('q').value.trim()).split(/\s+/).filter(Boolean),y=$('yr').value,s=$('so').value;
+ let r=D.filter(d=>(!cat||has(d,cat))&&(!y||d[2].startsWith(y))&&q.every(w=>idx.get(d).includes(w)));
+ if(s==='old')r.reverse();if(s==='long')r.sort((a,b)=>b[3]-a[3]);if(s==='short')r.sort((a,b)=>a[3]-b[3]);
+ $('cats').className=cat?'has':'';document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cat));
+ $('cnt').textContent=r.length?`${r.length} bölüm, toplam ${Math.round(r.reduce((a,d)=>a+d[3],0)/3600)} saat`:'Eşleşen bölüm yok. Aramayı kısaltmayı ya da süzgeçleri temizlemeyi dene.';
+ const v=all?r:r.slice(0,12);
+ $('list').innerHTML=v.map(d=>`<li ${col(d[6])}><div class="num">${d[0]}</div><div><b>${E(d[1])}</b><div class="m">${E(d[10])}</div><div class="m">${dt(d[2])}, ${du(d[3])}</div></div><div class="k">${[d[6],d[7]].filter(Boolean).map(k=>`<span><i class="dot" ${col(k)}></i>${K[k][0]}</span>`).join('')}${sc(d[0])}</div><div class="go">${go(d)}</div></li>`).join('');
+ $('more').hidden=r.length<=12;$('more').style.display=r.length<=12?'none':'';$('more').textContent=all?'Daha az göster':`Kalan ${r.length-12} bölümü göster`};
+const find=t=>{cat='';$('yr').value='';$('q').value=t;all=false;draw();$('bolumler').scrollIntoView();$('q').scrollIntoView({block:'start'})};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=cat===b.dataset.k?'':b.dataset.k;all=false;draw()}};
+$('q').oninput=$('yr').onchange=$('so').onchange=()=>{all=false;draw()};$('more').onclick=()=>{all=!all;draw()};
+$('clr').onclick=()=>{cat='';$('q').value='';$('yr').value='';$('so').value='new';all=false;draw()};
+const jump=n=>{show(n);scrollTo(0,0)};
+$('rnd').onclick=()=>{const r=D.filter(d=>!cat||has(d,cat));jump(r[Math.floor(Math.random()*r.length)][0])};
+// Years
+const ym=Math.max(...Y.map(y=>D.filter(d=>d[2].startsWith(y)).length));
+$('ys').innerHTML=[...Y].reverse().map(y=>{const r=D.filter(d=>d[2].startsWith(y));return`<div><div class="num">${y}</div><div class="w"><div class="bar" style="width:${r.length/ym*100}%">${Object.keys(K).map(k=>[k,r.filter(d=>d[6]===k).length]).filter(x=>x[1]).map(([k,n])=>`<i ${`style="--c:var(--${k});flex:${n}"`} title="${K[k][0]}: ${n}">${n}</i>`).join('')}</div></div></div>`}).join('');
+$('lg').innerHTML=Object.entries(K).map(([k,v])=>`<span><i class="dot" ${col(k)}></i>${v[0]}</span>`).join('');
+// Races
+$('rc').innerHTML=R.map(r=>[...r,D.filter(d=>d[9].includes(r[0]))]).sort((a,b)=>b[1]-a[1]).map(r=>{const e=r[r.length-1],n=typeof r[2]==='string'?r[2]:(r[1]>=1000?r[1].toLocaleString('tr'):String(r[1]).replace('.',','))+' km';
+ return`<button data-r="${E(r[0])}"><b>${E(r[0])}</b><span class="t">${r[1]?`<i style="width:${(Math.log10(r[1])/Math.log10(4989)*66).toFixed(1)}%"></i>`:''}<span>${n}</span></span><span class="e">${e.length} bölüm</span></button>`}).join('');
+$('rc').onclick=e=>{const b=e.target.closest('button');if(b)find(b.dataset.r)};
+// Guests
+$('gs').innerHTML=G.map(g=>`<div><h3>${g[0]}</h3><p>${g[1]}</p><ul>${g[2].map(n=>{const e=D.filter(d=>d[8].includes(n)).map(d=>d[0]);return`<li><button data-g="${E(n)}">${E(n)}<span>${e.join(', ')}</span></button></li>`}).join('')}</ul></div>`).join('');
+$('gs').onclick=e=>{const b=e.target.closest('button');if(b)find(b.dataset.g)};
+// Routes
+$('rt').innerHTML=T.map(t=>`<div><h3>${t[0]}</h3><p class="dim">${t[1]} ${du(t[2].reduce((a,n)=>a+by[n][3],0))}.</p><ol>${t[2].map(n=>`<li><button data-n="${n}"><span class="num">${n}</span>${E(by[n][1])}</button></li>`).join('')}</ol></div>`).join('');
+$('rt').onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.n)};
+const share=y=>{const r=D.filter(d=>d[2].startsWith(y));return Math.round(r.filter(d=>d[6]==='konuk').length/r.length*100)},mean=y=>{const r=D.filter(d=>d[2].startsWith(y));return Math.round(r.reduce((a,d)=>a+d[3],0)/r.length/60)};
+const full=[...Y].reverse().find(y=>D.filter(d=>d[2].startsWith(y)).length>=10);
+$('lead').textContent=`${N} bölümün atlası. Konuklu bölümlerin payı 2021 yılında yüzde ${share('2021')}, ${full} yılında yüzde ${share(full)}.`;
+$('kn').textContent=N;$('kh').textContent=Math.round(D.reduce((a,d)=>a+d[3],0)/3600);$('kg').textContent=new Set(D.flatMap(d=>d[8])).size;$('km').textContent=D.filter(d=>d[11]).length;
+$('yt').textContent=`Yıllara göre ana kategoriler. Ortalama bölüm süresi 2020'de ${mean('2020')} dakikaydı, ${full} yılında ${mean(full)}.`;$('up').textContent=dt(M.updated);
+// Music
+const P={tempo:['Tempo, interval, fartlek','Hızlı koşular için','4zUcfqAORtPnVyYnOXnbj9'],yavas:['Uzun yavaş','Uzun koşular için','1x771IlESCCFykHSGpKmVI'],jazz:['Caz','2025\'te açıldı','7JEriWXfgEeeyQUFcYBhIa'],klasik:['Klasikler','2024\'te açıldı','5IDJx4fyw59aw4pSPVgnhQ'],oneri:['Ayarı Kaçan Öneriler','İlk liste, 2021 ile 2023 arası','0rabnTq183udN2DgqAulgy']};
+let pl='',sall=false;
+$('pl').innerHTML=Object.entries(P).map(([k,v])=>`<div data-p="${k}" ${col(k)}><button aria-pressed="false"><span class="num">${S.filter(s=>s[1]===k).length}</span><b>${v[0]}</b><span>${v[1]}</span></button><a href="https://open.spotify.com/playlist/${v[2]}">Spotify'da aç</a></div>`).join('');
+const si=new Map(S.map(s=>[s,low(s[2]+' '+s[3])]));
+const sdraw=()=>{const raw=$('sq').value.trim(),q=low(raw),ep=/^\d{1,3}$/.test(q)?+q:0;
+ const r=S.filter(s=>(!pl||s[1]===pl)&&(!q||(ep?s[0]===ep:q.split(/\s+/).every(w=>si.get(s).includes(w)))));
+ const g=[...new Set(r.map(s=>s[0]))],v=sall?g:g.slice(0,6);
+ $('pl').className=pl?'has':'';document.querySelectorAll('#pl div').forEach(d=>{const on=d.dataset.p===pl;d.className=on?'on':'';d.firstChild.setAttribute('aria-pressed',on)});
+ $('sn').textContent=r.length?`${r.length} şarkı, ${g.length} bölüm`:ep&&by[ep]?'Bu bölüm için kayıtlı şarkı yok.':'Eşleşen şarkı yok. Aramayı kısaltmayı dene.';
+ $('sl').innerHTML=v.map(n=>`<section><div class="num">${n}</div><div><h3>${E(by[n][1])}</h3>${r.filter(s=>s[0]===n).map(s=>`<a ${col(s[1])} href="${s[5]?'https://open.spotify.com/track/'+s[5]:'https://open.spotify.com/search/'+encodeURIComponent(s[3]+' '+s[2])}"><i class="dot"></i><span>${E(s[2])}<br><small>${E(s[3])}${s[5]?'':', listeye eklenmemiş'}</small></span><small>${s[4]?Math.floor(s[4]/60)+':'+String(s[4]%60).padStart(2,'0'):''}</small></a>`).join('')}</div></section>`).join('');
+ $('sm').style.display=g.length<=6?'none':'';$('sm').textContent=sall?'Daha az göster':`Kalan ${g.length-6} bölümü göster`};
+$('pl').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.parentNode.dataset.p;pl=pl===k?'':k;sall=false;sdraw()}};
+$('sq').oninput=()=>{sall=false;sdraw()};$('sm').onclick=()=>{sall=!sall;sdraw()};$('sc').onclick=()=>{pl='';$('sq').value='';sall=false;sdraw()};
+const ac={};S.filter(s=>s[1]!=='klasik').forEach(s=>s[3].split(', ').forEach(a=>ac[a]=(ac[a]||0)+1));
+const top10=Object.entries(ac).sort((a,b)=>b[1]-a[1]).slice(0,10);
+$('ar').innerHTML=top10.map(([a,n])=>`<button data-a="${E(a)}"><span>${E(a)}</span><i style="width:${n/top10[0][1]*100}%"></i><b>${n}</b></button>`).join('');
+$('ar').onclick=e=>{const b=e.target.closest('button');if(b){pl='';sall=false;$('sq').value=b.dataset.a;sdraw();$('sq').scrollIntoView({block:'center'})}};
+document.addEventListener('click',e=>{const b=e.target.closest('.sb');if(b){pl='';sall=false;$('sq').value=b.dataset.s;sdraw();$('muzik').scrollIntoView();$('sq').scrollIntoView({block:'center'})}});
+sdraw();
+show(N);draw();
+})().catch(e=>{document.getElementById('lead').textContent='Veriler yüklenemedi. Sayfayı yenile; bilgisayarından açıyorsan README\'deki yerel sunucu komutunu kullan.';console.error(e)});
+</script></body></html>
